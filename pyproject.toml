@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tikka-vision"
+version = "1.0.0"
+description = "Camera-based darts scoring for a Raspberry Pi: capture, calibration, dart detection and an Autodarts-compatible API"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26",
+  "opencv-python-headless>=4.9",   # on Alpine use the apk packages py3-numpy and py3-opencv instead
+]
+
+[project.optional-dependencies]
+gui = ["opencv-python>=4.9"]   # replaces the headless build: needed for the click-to-calibrate window
+dev = ["pytest>=8"]
+
+[project.scripts]
+tikka-vision = "tikka_vision.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+# local data: calibration, captured frames, runtime config
+calibration.json
+config.toml
+captures/
+frames/

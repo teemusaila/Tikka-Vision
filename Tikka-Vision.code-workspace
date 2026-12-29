@@ -1,0 +1,23 @@
+{
+  "folders": [{ "name": "Tikka Vision", "path": "." }],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    "python.testing.pytestArgs": ["tests"],
+    "python.testing.pytestEnabled": true,
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "files.exclude": { "**/__pycache__": true, "**/.pytest_cache": true, "**/*.egg-info": true },
+    "editor.rulers": [110]
+  },
+  "extensions": { "recommendations": ["anthropic.claude-code", "ms-python.python", "editorconfig.editorconfig"] },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      { "label": "Run tests", "type": "shell", "command": ".venv/bin/python -m pytest -q", "problemMatcher": [] },
+      { "label": "Simulate a game", "type": "shell", "command": ".venv/bin/tikka-vision simulate --rounds 2", "problemMatcher": [] },
+      { "label": "Serve the simulator (API on :3181)", "type": "shell", "command": ".venv/bin/tikka-vision simulate --serve", "isBackground": true, "problemMatcher": [] },
+      { "label": "Run the service", "type": "shell", "command": ".venv/bin/tikka-vision run", "isBackground": true, "problemMatcher": [] }
+    ]
+  }
+}

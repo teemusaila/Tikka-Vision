@@ -1,0 +1,53 @@
+# Copy to config.toml and edit. config.toml and calibration.json stay local (see .gitignore).
+
+calibration_file = "calibration.json"
+references_dir = "captures/refs"        # empty-board pictures the calibrations were made on (for `tikka-vision recalibrate`)
+loop_fps = 30                           # pictures examined (and JPEG-decoded) per second: all the cameras give (a Pi 5 keeps up)
+
+# Raspberry Pi 5 (4 cores): one worker per camera, 3 of the 4 cores. Leave out for the automatic choice (see `tikka-vision hwinfo`).
+# workers = 3
+# cpu_affinity = [1, 2, 3]              # keep the camera work off core 0, which serves the scoreboard and lights
+
+# Cameras that stand evenly around the board (three, 120 degrees apart, as in the HBVCAM DIY ring) are
+# calibrated together without any hint: set the spacing and `tikka-vision autocalibrate` works out which way
+# round they stand. Afterwards ONE dart at the 20 and `tikka-vision orient` settle the turn of the whole ring.
+# Leave it out for cameras placed any other way and give each an azimuth instead (below).
+ring_spacing = 120
+
+# Keep measuring the calibration while the board is empty and lit, and follow small drifts (docs/CALIBRATION.md).
+live_calibration = true
+
+[server]
+host = "127.0.0.1"                      # the API has no login: 127.0.0.1 keeps it to programs on this machine (use 0.0.0.0 only on a network you trust)
+port = 3181                             # Autodarts is 3180, so both can run side by side
+# The API has no password: keep this port on the home network (never publish it with a tunnel). It answers to IP
+# addresses, localhost, *.local and this machine's own name; add other names the Pi is called here.
+allowed_hosts = []
+
+# One entry per camera. Identical cameras (same model, same serial number, like three HBVCAM 0bdc:2710)
+# can only be told apart by their USB port, so use `usb:PORT` (see `tikka-vision cameras`), never /dev/videoN:
+# that number changes when a camera drops off the bus and comes back; the port does not.
+#
+# azimuth (optional): where the camera stands, in degrees clockwise from the 20 as seen from above
+# (0 = above the 20, 90 = beside the 6, 180 = below the 3), to within 18. It replaces the dart-at-the-20 step
+# and is how single cameras or uneven rings are calibrated.
+[[cameras]]
+id = "cam0"
+device = "usb:1-1"
+exposure = 100                          # short fixed exposure keeps darts sharp; remove for auto exposure
+
+[[cameras]]
+id = "cam1"
+device = "usb:3-1"
+exposure = 100
+
+[[cameras]]
+id = "cam2"
+device = "usb:3-2"
+exposure = 100
+
+# Optional: any setting from DetectionParams in src/tikka_vision/detection.py
+[detection]
+diff_threshold = 28
+min_area = 150
+stable_frames = 4
